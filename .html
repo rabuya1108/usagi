@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>ウサギ育成ゲーム</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      background-color: #fef9f2;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #333;
+    }
+
+    #rabbit {
+      transition: transform 0.3s ease;
+      width: 150px;
+      height: auto;
+    }
+
+    .stats {
+      margin: 1rem 0;
+      font-size: 1.2rem;
+    }
+
+    button {
+      background-color: #ffa733;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff8c00;
+    }
+  </style>
+</head>
+<body>
+  <h1>🥕 ウサギ育成ゲーム</h1>
+  <img id="rabbit" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Rabbit_in_montana.jpg/320px-Rabbit_in_montana.jpg" alt="ウサギ" />
+  <div class="stats">
+    にんじんの数：<span id="carrotCount">0</span><br />
+    成長段階：<span id="growthStage">ちいさいウサギ</span>
+  </div>
+  <button onclick="feedCarrot()">🥕 にんじんをあげる</button>
+
+  <script>
+    let carrotCount = 0;
+
+    function feedCarrot() {
+      carrotCount++;
+      document.getElementById("carrotCount").textContent = carrotCount;
+      updateRabbit();
+    }
+
+    function updateRabbit() {
+      const rabbit = document.getElementById("rabbit");
+      const stage = document.getElementById("growthStage");
+
+      // サイズ変化（CSS scaleで拡大）
+      let scale = 1;
+      let stageText = "ちいさいウサギ";
+
+      if (carrotCount >= 4 && carrotCount <= 7) {
+        scale = 1.3;
+        stageText = "ふつうのウサギ";
+      } else if (carrotCount >= 8 && carrotCount <= 11) {
+        scale = 1.6;
+        stageText = "おおきいウサギ";
+      } else if (carrotCount >= 12) {
+        scale = 2;
+        stageText = "超巨大ウサギ🐰🔥";
+      }
+
+      rabbit.style.transform = `scale(${scale})`;
+      stage.textContent = stageText;
+    }
+  </script>
+</body>
+</html>
